@@ -88,7 +88,7 @@
 - 位置情報取得失敗時のフォールバック機能
 
 ### 3. **モダンな技術スタック**
-- **Rails 7.2** + **TailwindCSS** + **Turbo**
+- **Ruby 4.0** + **Rails 8.1** + **TailwindCSS v4** + **Turbo**
 - レスポンシブデザインでマルチデバイス対応
 - **PWA対応**でアプリライクな体験
 
@@ -144,11 +144,11 @@
 
 #### バックエンド
 ```ruby
-# Rails 7.2.1
-gem 'rails', '~> 7.2.1'
-gem 'pg', '~> 1.1'                    # PostgreSQL
+# Ruby 4.0 / Rails 8.1
+gem 'rails', '~> 8.1.4'
+gem 'pg', '~> 1.6'                    # PostgreSQL
 gem 'meta-tags'                       # OGP設定
-gem 'puma', '~> 6.6'                  # Webサーバー
+gem 'puma', '>= 5.0'                  # Webサーバー
 ```
 
 #### フロントエンド
@@ -159,10 +159,8 @@ import "./controllers"                // Stimulus
 ```
 
 ```css
-/* TailwindCSS */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* TailwindCSS v4 */
+@import "tailwindcss";
 ```
 
 #### 開発・品質管理
@@ -282,6 +280,6 @@ setTimeout(() => {
 
 **開発期間**: 2024年12月  
 **開発言語**: Ruby, JavaScript, HTML, CSS  
-**フレームワーク**: Ruby on Rails 7.2  
+**フレームワーク**: Ruby on Rails 8.1  
 
 このREADMEは、RUNTEQ在学中のポートフォリオプロジェクトとして作成されました。
