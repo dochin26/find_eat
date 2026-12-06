@@ -1,9 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter var", "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans: "Inter var", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
-  /* v4 の OKLCH パレットは v3 より鮮やかなため、使用中の色は v3 の値に固定して見た目を維持する */
+  /*
+    v4 の OKLCH パレットは v3 より鮮やかなため、使用中の色は v3 の値に固定して見た目を維持する。
+    ここに無い色（例: bg-red-500）は v4 の色になりトーンが浮くので、新しい色を使うときは
+    v3 の値をここに追加すること（v3 の値: https://v3.tailwindcss.com/docs/customizing-colors）
+  */
   --color-gray-100: #f3f4f6;
   --color-gray-200: #e5e7eb;
   --color-gray-800: #1f2937;
