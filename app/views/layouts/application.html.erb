@@ -24,14 +24,16 @@
     <%= display_meta_tags %>
   </head>
 
-  <body>
+  <body class="min-h-dvh flex flex-col bg-gray-100">
   <% if flash[:alert] %>
     <div style="background-color: #f8d7da; color: #721c24; padding: 1rem; text-align: center;">
       <%= flash[:alert] %>
     </div>
   <% end %>
 
-  <%= yield %>
+  <main class="flex-1 flex items-center justify-center px-4 py-10 sm:py-16">
+    <%= yield %>
+  </main>
 
   </body>
 </html>
