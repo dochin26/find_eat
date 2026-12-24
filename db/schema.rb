@@ -10,10 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_05_10_062012) do
-  # These are extensions that must be enabled in order to support this database
-  enable_extension "plpgsql"
-
+ActiveRecord::Schema[8.1].define(version: 2025_05_10_062012) do
   create_table "foods", force: :cascade do |t|
     t.string "name", null: false
     t.string "comment"

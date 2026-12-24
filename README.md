@@ -146,7 +146,7 @@
 ```ruby
 # Ruby 4.0 / Rails 8.1
 gem 'rails', '~> 8.1.4'
-gem 'pg', '~> 1.6'                    # PostgreSQL
+gem 'sqlite3', '>= 2.1'               # SQLite
 gem 'meta-tags'                       # OGP設定
 gem 'puma', '>= 5.0'                  # Webサーバー
 ```
@@ -258,7 +258,7 @@ setTimeout(() => {
 
 #### 本番環境
 - **Platform**: Render.com
-- **Database**: PostgreSQL
+- **Database**: SQLite
 - **Domain**: https://find-eat-f0bl.onrender.com/
 - **SSL**: 自動対応
 
