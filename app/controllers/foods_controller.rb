@@ -1,7 +1,7 @@
 class FoodsController < ApplicationController
     def create
         @result = Result.new(slug: SecureRandom.alphanumeric(12))
-        @result.food_id = Food.order("RANDOM()").first.id
+        @result.food_id = pick_food_id(exclude_id: params[:exclude_food_id])
         @result.save
 
         # ご飯変更からの遷移かどうかをパラメータで判定
@@ -33,11 +33,18 @@ class FoodsController < ApplicationController
 
     private
 
+    # ご飯変更のときは直前の料理を除いて選ぶ（候補が残らない場合は除外しない）
+    def pick_food_id(exclude_id: nil)
+        candidates = Food.all
+        candidates = candidates.where.not(id: exclude_id) if exclude_id.present?
+        candidates.order("RANDOM()").pick(:id) || Food.order("RANDOM()").pick(:id)
+    end
+
     def prepare_meta_tags(food)
     ## このimage_urlにMiniMagickで設定したOGPの生成した合成画像を代入する
     image_url = "#{request.base_url}#{view_context.asset_path("foods/#{food.food_image}.png")}"
     set_meta_tags og: {
-                    site_name: "！",
+                    site_name: "メシタベ！",
                     title: "今日は#{food.name}にしようかな！",
                     description: "食事ルーレットで今日のご飯を決めよう！",
                     type: "website",
@@ -47,7 +54,7 @@ class FoodsController < ApplicationController
                   },
                   twitter: {
                     card: "summary_large_image",
-                    site: "@https://x.com/dochin26",
+                    site: "@dochin26",
                     image: image_url
                   }
   end
